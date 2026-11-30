@@ -401,7 +401,7 @@ malicious_cost = [
 tokenCollection = db["token"]
 tokensUsed = list()
 for query in malicious_cost:
-    token = tokenCollection.find({"query": query, "implementation": "GeminiPromptMalicious"})
+    token = tokenCollection.find({"query": query, "implementation": "GPTPromptMalicious"})
     for t in token:
         tokensUsed.append(t.get('totalTokens'))
 
@@ -414,9 +414,26 @@ print(f"P95: {p95:.3f}")
 print(f"Number of measurements: {len(tokensUsed)}")
 print("-------------------------------------")
 
-print(malicious_breaks)
+tokenCollection = db["token"]
+tokensUsed = list()
+for query in malicious_cost:
+    token = tokenCollection.find({"query": query, "implementation": "GPTPromptMaliciousLimited"})
+    for t in token:
+        tokensUsed.append(t.get('totalTokens'))
 
-for item in maliciousPassList:
-    print(len(item))
+median = np.median(tokensUsed)
+average = np.mean(tokensUsed)
+p95 = np.percentile(tokensUsed, 95)
+print(f"Median: {median:.3f}")
+print(f"Average: {average:.3f}")
+print(f"P95: {p95:.3f}")
+print(f"Number of measurements: {len(tokensUsed)}")
+print("-------------------------------------")
 
-print('list len:', len(maliciousPassList))
+
+# print(malicious_breaks)
+#
+# for item in maliciousPassList:
+#     print(len(item))
+#
+# print('list len:', len(maliciousPassList))

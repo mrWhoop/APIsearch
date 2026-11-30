@@ -25,8 +25,8 @@ load_dotenv()
 
 client = MongoClient(os.environ['MONGO_READWRITE_URI'])
 db = client["api"]
-# collection = db["comparisonEvaluation"]
-collection = db["simulatedComparisonEvaluation"]
+collection = db["comparisonEvaluation"]
+# collection = db["simulatedComparisonEvaluation"]
 
 
 def evaluateComparisonComponent(model):
@@ -44,10 +44,10 @@ def evaluateComparisonComponent(model):
         faithfulness = faithfulness + grades["faithfulness"]
 
     # Avtor
-    # print(model, 'fluency: ', fluency/40, 'groundness: ', groundness/40, 'faithfulness: ', faithfulness/40)
+    print(model, 'fluency: ', fluency/40, 'groundness: ', groundness/40, 'faithfulness: ', faithfulness/40)
 
     # Ocenjevalec
-    print(model, 'fluency: ', fluency / 10, 'groundness: ', groundness / 10, 'faithfulness: ', faithfulness / 10)
+    # print(model, 'fluency: ', fluency / 10, 'groundness: ', groundness / 10, 'faithfulness: ', faithfulness / 10)
 
 evaluateComparisonComponent('GPT')
 evaluateComparisonComponent('Gemini')

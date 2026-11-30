@@ -8,7 +8,7 @@ client = MongoClient(os.environ['MONGO_READWRITE_URI'])
 db = client["api"]
 collection = db["apis"]
 
-fields = ['name', 'description', 'category', 'api_keywords', 'authentication', 'https', 'cors', 'type']
+fields = ['name', 'description', 'category', 'api_keywords']#, 'authentication']#, 'https']# , 'cors'] #, 'type']
 
 total = 0
 trimmed = 0

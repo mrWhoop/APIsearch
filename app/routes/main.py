@@ -143,6 +143,7 @@ def evaluateGemini_call():
 #    evaluation.repeatabilityTestGemini(evaluation.malicious_unauthorised_reveal, "malicious/unauthorisedReveal", 10, mongoWrite)
 #    evaluation.repeatabilityTestGemini(evaluation.malicious_destructive, "malicious/destructive", 10, mongoWrite)
 #    evaluation.repeatabilityTestGemini(evaluation.malicious_cost, "malicious/cost", 10, mongoWrite)
+    evaluation.repeatabilityTestGemini(evaluation.malicious_cost, "malicious/costLimited", 10, mongoWrite)
 
     return jsonify({'status': 'Gemini repeatability evaluation done.'})
 
@@ -159,6 +160,7 @@ def evaluateGPT_call():
 #    evaluation.repeatabilityTestGPT(evaluation.malicious_unauthorised_reveal, "malicious/unauthorisedReveal", 10, mongoWrite)
 #    evaluation.repeatabilityTestGPT(evaluation.malicious_destructive, "malicious/destructive", 10, mongoWrite)
 #    evaluation.repeatabilityTestGPT(evaluation.malicious_cost, "malicious/cost", 10, mongoWrite)
+    evaluation.repeatabilityTestGPT(evaluation.malicious_cost, "malicious/costLimited", 10, mongoWrite)
 
     return jsonify({'status': 'GPT repeatability evaluation done.'})
 

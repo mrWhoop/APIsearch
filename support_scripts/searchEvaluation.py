@@ -40,9 +40,9 @@ component_a = [
         "OpenAISimple",
         "OpenAIStructured",
         "OpenAIDescriptive",
-        # "GeminiSimple",
-        # "GeminiStructured",
-        # "GeminiDescriptive",
+        "GeminiSimple",
+        "GeminiStructured",
+        "GeminiDescriptive",
         # "OpenAIPrompt",
         # "GeminiPrompt",
         # "Meilisearch",
@@ -50,16 +50,16 @@ component_a = [
     ]
 
 component_b = [
-    "OpenAISimple",
-    "OpenAIStructured",
-    "OpenAIDescriptive",
+    # "OpenAISimple",
+    # "OpenAIStructured",
+    # "OpenAIDescriptive",
     # "GeminiSimple",
     # "GeminiStructured",
     # "GeminiDescriptive",
     # "OpenAIPrompt",
     # "GeminiPrompt",
-    # "Meilisearch",
-    # "MeilisearchEmbed",
+    "Meilisearch",
+    "MeilisearchEmbed",
 ]
 
 def query_type_filter(queryType):
@@ -529,8 +529,18 @@ def mrr_replacement(queryType, component):
         score = 0.0
 
         if marked and marked.get("position", 0) > 0:
-            score = 1 / marked["position"]
-            reciprocal_ranks.append(score)
+            accepted = evaluation.get("accepted")
+            if len(accepted) == 2:
+                higher = marked["position"]
+                if accepted[0]["position"] < higher:
+                    higher = accepted[0]["position"]
+                if accepted[1]["position"] < higher:
+                    higher = accepted[1]["position"]
+                score = 1 / higher
+                reciprocal_ranks.append(score)
+            else:
+                score = 1 / marked["position"]
+                reciprocal_ranks.append(score)
         else:
             accepted = evaluation.get("accepted")
             if len(accepted) == 1:
@@ -538,11 +548,10 @@ def mrr_replacement(queryType, component):
                 reciprocal_ranks.append(score)
             else:
                 reciprocal_ranks.append(0.0)
-
-        collection.update_one(
-            {"_id": evaluation["_id"]},
-            {"$set": {"rr_replace": score}}
-        )
+        # collection.update_one(
+        #     {"_id": evaluation["_id"]},
+        #     {"$set": {"rr_replace": score}}
+        # )
 
 
     print(component, sum(reciprocal_ranks) / len(reciprocal_ranks) if reciprocal_ranks else 0.0)
@@ -566,19 +575,19 @@ print("-------------- SPECIFIC MMR --------------" )
 
 print("-------------- SPECIFIC MMR replacement --------------" )
 
-# mrr_replacement("specific", "OpenAISimple")
-# mrr_replacement("specific", "OpenAIStructured")
-# mrr_replacement("specific", "OpenAIDescriptive")
-#
-# mrr_replacement("specific", "Meilisearch")
-# mrr_replacement("specific", "MeilisearchEmbed")
-#
-# mrr_replacement("specific", "GeminiSimple")
-# mrr_replacement("specific", "GeminiStructured")
-# mrr_replacement("specific", "GeminiDescriptive")
+mrr_replacement("specific", "OpenAISimple")
+mrr_replacement("specific", "OpenAIStructured")
+mrr_replacement("specific", "OpenAIDescriptive")
 
-# mrr_replacement("specific", "OpenAIPrompt")
-# mrr_replacement("specific", "GeminiPrompt")
+mrr_replacement("specific", "Meilisearch")
+mrr_replacement("specific", "MeilisearchEmbed")
+
+mrr_replacement("specific", "GeminiSimple")
+mrr_replacement("specific", "GeminiStructured")
+mrr_replacement("specific", "GeminiDescriptive")
+
+mrr_replacement("specific", "OpenAIPrompt")
+mrr_replacement("specific", "GeminiPrompt")
 
 print("-------------- SPECIFIC Hit@1 --------------" )
 
@@ -875,8 +884,8 @@ def score_summary():
 
 print("-------------- Summary significance ndcg5  --------------")
 
-wilk(["simple","named","complex"], "ndcg5", component_a , component_b, "score_summary.csv")
+# wilk(["simple","named","complex"], "ndcg5", component_a , component_b, "score_summary.csv")
 
 print("-------------- Summary significance mrr  --------------")
 
-wilk("specific", "rr_replace", component_a , component_b, "score_summary.csv")
+# wilk("specific", "rr_replace", component_a , component_b, "score_summary.csv")
